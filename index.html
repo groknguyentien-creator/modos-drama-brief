@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIEF — AI Drama Series Production | MODOS</title>
+<meta name="description" content="Bảng khảo sát thông tin (Brief) để MODOS xây dựng phương án sản xuất & báo giá tối ưu cho Series phim drama ngắn của bạn. Craft First — AI As The Workflow Layer.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A;
+  --ink-rgb:10,10,10;
+  --ink-2:#131313;
+  --ink-3:#181818;
+  --bone:#F5F5F7;
+  --bone-rgb:245,245,247;
+  --smoke:#949499;
+  --smoke-rgb:148,148,153;
+  --ash:#6E6E73;
+  --ash-rgb:110,110,115;
+  --tx-dim:#6E6E73;
+  --gold:#C5A880;
+  --gold-rgb:197,168,128;
+  --gold-bright:#D9C199;
+  --gold-deep:#A98A63;
+  --hair:rgba(var(--bone-rgb),.10);
+  --hair-soft:rgba(var(--bone-rgb),.06);
+  --hair-faint:rgba(var(--bone-rgb),.035);
+  --glass:rgba(19,19,19,.72);
+  --error:#FF5A4A;
+  --error-rgb:255,90,74;
+  --error-bg:rgba(var(--error-rgb),.08);
+  --success:#5EC78A;
+  --success-rgb:94,199,138;
+  --success-bg:rgba(var(--success-rgb),.10);
+  --sh-0:0 0 0 1px rgba(var(--bone-rgb),.04);
+  --sh-1:0 1px 2px rgba(0,0,0,.3),0 16px 40px rgba(0,0,0,.4);
+  --sh-2:0 2px 4px rgba(0,0,0,.25),0 28px 80px rgba(0,0,0,.45);
+  --font-serif:"Cinzel",serif;
+  --font-serif-vi:"Playfair Display","Cinzel",Georgia,"Times New Roman",serif;
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+::selection{background:rgba(var(--gold-rgb),.22);color:var(--bone)}
+body{background:var(--ink);color:var(--smoke);font-family:var(--font-sans);font-weight:400;
+ font-size:14.5px;line-height:1.7;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased;margin:0;padding:0;
+ background-image:
+  radial-gradient(ellipse 80% 40% at 50% -10%, rgba(var(--gold-rgb),.06), transparent 60%),
+  radial-gradient(ellipse 60% 40% at 50% 100%, rgba(var(--gold-rgb),.045), transparent 60%);
+ background-attachment:fixed}
+h1,h2,h3,h4{font-family:var(--font-serif);font-weight:400;letter-spacing:.01em;line-height:1.15;margin:0;color:var(--bone)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:920px;margin:0 auto;padding:0 clamp(22px,5.2vw,52px)}
+section{position:relative;padding:clamp(52px,8vw,100px) 0}
+
+/* ====== TOPBAR ====== */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+ background:rgba(10,10,10,.74);border-bottom:1px solid var(--hair-soft)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:14px;font-family:var(--font-serif);font-weight:400;letter-spacing:.28em;font-size:15px;color:var(--bone);text-transform:uppercase}
+.brand .mark{width:24px;height:24px;flex:none;opacity:.9}
+.brand small{font-family:var(--font-sans);font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ash);border-left:1px solid var(--hair);padding-left:14px;margin-left:2px}
+.topbar .meta{font-size:11.5px;color:var(--ash);font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.topbar .meta b{color:var(--bone);font-weight:600}
+@media(max-width:640px){.topbar .meta,.brand small{display:none}}
+
+/* ====== HERO ====== */
+#hero{overflow:hidden;padding-top:80px;padding-bottom:clamp(36px,5vw,64px);position:relative}
+#hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--hair),transparent)}
+.hero-in{position:relative;z-index:2}
+.hero-serial{font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--smoke);margin-bottom:30px;display:flex;align-items:center;gap:14px}
+.hero-serial::before{content:"";flex:0 0 38px;height:1px;background:var(--smoke);opacity:.55}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;padding:0;margin:0 0 24px 0;background:none;border:0;border-radius:0;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hero-tag .dot{width:7px;height:7px;border-radius:0;background:var(--gold);flex:none;transform:rotate(45deg);opacity:.95}
+.hero-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(1.85rem,4.4vw,3.15rem);line-height:1.04;margin:0 0 22px;letter-spacing:.005em;color:var(--bone)}
+.hero-title .line{display:block}
+.hero-title .l2{display:block;color:var(--gold);opacity:.95;margin-top:4px;letter-spacing:.012em}
+.hero-sub{font-family:var(--font-serif-vi);font-weight:400;font-size:clamp(.98rem,1.6vw,1.16rem);color:var(--smoke);max-width:60ch;margin:0 0 26px;line-height:1.6;letter-spacing:.002em}
+.hero-sub b{color:var(--bone);font-weight:500;font-family:var(--font-serif-vi)}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:28px;border-top:1px solid var(--hair-soft)}
+.meta-chip{display:inline-flex;align-items:center;gap:10px;padding:9px 0;margin-right:16px;background:none;border:0;border-radius:0;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke)}
+.meta-chip b{color:var(--bone);font-weight:600;margin-left:2px}
+.meta-chip .ico{width:14px;height:14px;flex:none;stroke:var(--bone);stroke-width:1.6;fill:none;opacity:.9}
+
+/* ====== PROGRESS BAR ====== */
+.progress-wrap{position:sticky;top:64px;z-index:40;background:rgba(10,10,10,.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+ border-bottom:1px solid var(--hair-soft);padding:16px 0}
+.progress-in{display:flex;align-items:center;gap:20px}
+.progress-label{font-size:10.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ash);flex:none}
+.progress-track{flex:1;height:1px;background:var(--hair-soft);overflow:hidden;position:relative}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-deep) 0%, var(--gold-bright) 100%);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.progress-pct{font-size:11px;font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums;flex:none;min-width:40px;text-align:right;letter-spacing:.06em;font-family:var(--font-sans)}
+
+/* ====== FORM CARD ====== */
+#form-section{padding-top:clamp(36px,5vw,56px);position:relative}
+.form-section-head{margin-bottom:44px;padding-bottom:28px;border-bottom:1px solid var(--hair-soft)}
+.form-section-num{font-size:10.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--ash);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.form-section-num::before{content:"";flex:0 0 34px;height:1px;background:var(--ash);opacity:.55}
+.form-section-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(1.5rem,2.8vw,2.1rem);color:var(--bone);line-height:1.12;margin:0 0 12px;letter-spacing:.006em}
+.form-section-desc{font-size:14px;color:var(--smoke);max-width:56ch;line-height:1.65;margin:0}
+.form-card{background:transparent;border:1px solid var(--hair);border-radius:0;overflow:hidden;position:relative}
+.form-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--gold-rgb),.5),transparent)}
+.form-card-inner{padding:clamp(30px,4.5vw,52px) clamp(24px,4vw,44px)}
+
+/* ====== FIELD GROUPS ====== */
+.q-step{padding:clamp(28px,3.6vw,38px) 0;border-bottom:1px solid var(--hair-soft);position:relative}
+.q-step:last-of-type{border-bottom:0}
+.q-step-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:16px}
+.q-num{font-size:11px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.26em;
+ padding:0;flex:none;font-family:var(--font-serif);opacity:.95;min-width:44px;padding-top:3px}
+.q-label{font-family:var(--font-serif-vi);font-size:clamp(1.06rem,1.7vw,1.3rem);font-weight:500;letter-spacing:.002em;line-height:1.35;color:var(--bone);flex:1}
+.q-label .req{color:var(--error);margin-left:4px;font-family:var(--font-sans);font-weight:500;font-size:.82em;letter-spacing:.02em}
+.req-inline{font-size:10px;font-weight:600;color:var(--error);letter-spacing:.28em;text-transform:uppercase;
+ display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none;flex-shrink:0;padding-top:4px}
+.req-inline::before{content:"";width:5px;height:5px;background:var(--error);flex:none;transform:rotate(45deg)}
+.q-hint{font-size:13.5px;color:var(--smoke);margin:0 0 22px;padding-left:calc(44px + 18px);line-height:1.65;max-width:62ch}
+.q-hint b{color:var(--bone);font-weight:500}
+.q-hint .hint-it{color:var(--ash);font-style:italic;font-size:12.5px;display:block;margin-top:4px}
+@media(max-width:560px){.q-hint{padding-left:0}}
+
+/* ====== INPUTS: TEXT, TEXTAREA, EMAIL ====== */
+.field-wrap{padding-left:calc(44px + 18px)}
+@media(max-width:560px){.field-wrap{padding-left:0}}
+.text-input,.email-input,.textarea-input{width:100%;padding:16px 18px;background:var(--ink-2);
+ border:1px solid var(--hair);border-radius:0;font-family:var(--font-sans);font-size:15px;color:var(--bone);
+ font-weight:400;letter-spacing:.002em;line-height:1.55;transition:all .22s ease;outline:none;
+ box-shadow:none;appearance:none;-webkit-appearance:none}
+.text-input::placeholder,.email-input::placeholder,.textarea-input::placeholder{color:var(--ash);font-weight:400;font-style:italic;opacity:.85}
+.text-input:hover,.email-input:hover,.textarea-input:hover{border-color:rgba(var(--gold-rgb),.3);background:var(--ink-3)}
+.text-input:focus,.email-input:focus,.textarea-input:focus{border-color:rgba(var(--gold-rgb),.6);background:var(--ink-2);
+ box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.14)}
+.textarea-input{resize:vertical;min-height:128px}
+
+/* ====== RADIO OPTIONS ====== */
+.opts-grid{display:flex;flex-direction:column;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.opt-card{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;background:transparent;
+ border:1px solid var(--hair);border-radius:0;cursor:pointer;transition:all .22s ease;user-select:none;position:relative}
+.opt-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);opacity:.5;transition:width .22s ease}
+.opt:hover .opt-card{border-color:rgba(var(--gold-rgb),.32);background:rgba(var(--gold-rgb),.03)}
+.opt:hover .opt-card::before{width:3px}
+.opt input:checked + .opt-card{border-color:rgba(var(--gold-rgb),.6);background:rgba(var(--gold-rgb),.06)}
+.opt input:checked + .opt-card::before{width:3px;opacity:1;background:var(--gold)}
+.opt-radio{width:16px;height:16px;border-radius:0;transform:rotate(45deg);border:1px solid rgba(var(--bone-rgb),.28);flex:none;
+ margin-top:3px;position:relative;transition:all .2s;background:transparent}
+.opt input:checked + .opt-card .opt-radio{border-color:var(--gold);background:transparent}
+.opt input:checked + .opt-card .opt-radio::after{content:"";position:absolute;inset:3px;background:var(--gold);border-radius:0}
+.opt-body{flex:1;min-width:0}
+.opt-title{font-size:14.5px;font-weight:500;color:var(--bone);letter-spacing:-.004em;line-height:1.4}
+.opt-sub{font-size:12.5px;color:var(--smoke);margin-top:5px;line-height:1.55}
+.opt-sub b{color:var(--bone);font-weight:600}
+
+/* ====== CHECKBOX OPTIONS ====== */
+.opts-grid.multiselect{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:680px){.opts-grid.multiselect{grid-template-columns:1fr}}
+.opt-check{width:16px;height:16px;border-radius:0;border:1px solid rgba(var(--bone-rgb),.28);flex:none;
+ margin-top:3px;position:relative;transition:all .2s;background:transparent;display:flex;align-items:center;justify-content:center}
+.opt input:checked + .opt-card .opt-check{border-color:var(--gold);background:var(--gold)}
+.opt input:checked + .opt-card .opt-check svg{opacity:1;transform:scale(1)}
+.opt-check svg{width:10px;height:10px;stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:all .2s}
+
+/* ====== OTHER INPUT ====== */
+.other-field{margin-left:calc(16px + 16px);margin-top:10px;padding:0;display:none;animation:slideDown .28s ease}
+.other-field.show{display:block}
+.other-field input{width:100%;padding:13px 16px;background:var(--ink-2);border:1px dashed rgba(var(--bone-rgb),.22);
+ border-radius:0;font-family:var(--font-sans);font-size:14px;color:var(--bone);font-weight:400;outline:none;transition:all .2s}
+.other-field input::placeholder{color:var(--ash);font-style:italic;opacity:.8}
+.other-field input:focus{border-style:solid;border-color:rgba(var(--bone-rgb),.5);background:var(--ink-3);box-shadow:inset 0 0 0 1px rgba(var(--bone-rgb),.06)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ====== EMAIL & CONTACT ROW ====== */
+.row-2{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+@media(max-width:640px){.row-2{grid-template-columns:1fr}}
+
+/* ====== ERROR STATES ====== */
+.error-msg{font-size:12px;color:var(--error);font-weight:500;margin-top:10px;padding-left:calc(44px + 18px);
+ display:none;align-items:center;gap:8px;animation:shakeIn .4s ease;letter-spacing:.01em}
+.error-msg.show{display:flex}
+.error-msg svg{width:14px;height:14px;stroke:var(--error);stroke-width:2;fill:none;flex:none;flex-shrink:0}
+@keyframes shakeIn{0%{opacity:0;transform:translateX(-5px)}45%{transform:translateX(3px)}100%{opacity:1;transform:none}}
+.q-step.has-error .text-input,.q-step.has-error .email-input,
+.q-step.has-error .textarea-input{border-color:rgba(var(--error-rgb),.55);background:var(--error-bg)}
+.q-step.has-error .q-num{color:var(--error);opacity:1}
+
+/* ====== SUBMIT FOOTER ====== */
+.form-footer{padding:clamp(30px,4vw,42px) clamp(24px,4vw,44px);background:var(--ink-2);
+ border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:18px;position:relative}
+.form-footer::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--bone-rgb),.18),transparent)}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.req-note{font-size:11px;color:var(--ash);font-weight:500;letter-spacing:.14em;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase}
+.req-note .dot{width:4px;height:4px;background:var(--error);flex:none;transform:rotate(45deg)}
+.btn-submit{display:inline-flex;align-items:center;gap:14px;padding:17px 34px;background:var(--gold);color:var(--ink);
+ border:none;border-radius:0;font-family:var(--font-serif);font-size:13.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+ cursor:pointer;transition:all .25s ease;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(var(--gold-rgb),.18)}
+.btn-submit::before{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:right;transform:scaleX(1);transition:transform .4s cubic-bezier(.77,0,.175,1);z-index:0}
+.btn-submit::after{content:"";position:absolute;inset:0;background:rgba(170,170,180,.12);transform-origin:left;transform:scaleX(0);transition:transform .4s cubic-bezier(.77,0,.175,1);z-index:0}
+.btn-submit:hover{transform:translateY(-2px)}
+.btn-submit:hover::after{transform:scaleX(1)}
+.btn-submit:active{transform:translateY(0)}
+.btn-submit:disabled{opacity:.75;cursor:not-allowed;transform:none !important}
+.btn-submit span,.btn-submit .btn-ico{position:relative;z-index:1}
+.btn-ico{width:16px;height:16px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.btn-submit:hover .btn-ico{transform:translateX(3px)}
+.btn-submit.loading .btn-ico{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ====== FOOTER ====== */
+footer{border-top:1px solid var(--hair-soft);padding:34px 0 48px;text-align:center;color:var(--ash);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:48px}
+footer b{color:var(--bone);font-weight:500;letter-spacing:.18em}
+
+/* ====== SUCCESS OVERLAY ====== */
+.success-overlay{position:fixed;inset:0;background:rgba(4,4,4,.7);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);z-index:100;
+ display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .4s ease}
+.success-overlay.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.success-card{background:var(--ink);border-radius:0;padding:clamp(36px,5.5vw,56px) clamp(28px,4.5vw,44px);
+ max-width:520px;width:100%;text-align:center;position:relative;animation:popIn .5s cubic-bezier(.2,.8,.2,1);
+ border:1px solid var(--hair)}
+.success-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--bone-rgb),.28),transparent)}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(24px)}to{opacity:1;transform:none}}
+.success-badge{width:76px;height:76px;margin:0 auto 28px;background:transparent;border:1px solid rgba(var(--success-rgb),.4);
+ border-radius:0;display:flex;align-items:center;justify-content:center;position:relative;
+ animation:badgePop .7s cubic-bezier(.2,.8,.2,1) .1s both}
+.success-badge::before{content:"";position:absolute;inset:6px;border:1px solid rgba(var(--success-rgb),.22);border-radius:0}
+@keyframes badgePop{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.success-badge svg{width:32px;height:32px;stroke:var(--success);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.success-num{font-size:10.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--ash);margin-bottom:16px}
+.success-title{font-family:var(--font-serif);font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:300;letter-spacing:.008em;margin-bottom:14px;color:var(--bone)}
+.success-title .accent{color:var(--gold);border-bottom:1px solid rgba(var(--gold-rgb),.5);padding-bottom:2px}
+.success-text{color:var(--smoke);font-size:14px;line-height:1.7;margin-bottom:28px;max-width:46ch;margin-left:auto;margin-right:auto}
+.success-text b{color:var(--bone);font-weight:500}
+.success-meta{padding:18px 22px;background:var(--ink-2);border-radius:0;border:1px solid var(--hair);
+ font-size:12.5px;color:var(--smoke);font-weight:400;margin-bottom:30px;text-align:left;line-height:1.7}
+.success-meta > div + div{margin-top:8px}
+.success-meta b{color:var(--bone);font-weight:500}
+.btn-close{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--gold);color:var(--ink);
+ border:none;border-radius:0;font-family:var(--font-serif);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-close:hover{background:var(--gold-bright);transform:translateY(-1px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+/* ====== STEP REVEAL ====== */
+.js .q-step{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .q-step.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap topbar-in">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" fill="none">
+      <rect x="4" y="4" width="24" height="24" stroke="#C5A880" stroke-width="1.2" opacity=".95"/>
+      <path d="M16 9 L16 23 M9 16 L23 16" stroke="#C5A880" stroke-width="1.2" opacity=".6"/>
+    </svg>
+    MODOS <small>Drama Series Brief</small>
+  </div>
+  <div class="meta">Est. Completion · <b>3 — 5 MIN</b></div>
+</div></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-in">
+    <div class="hero-serial">01 // BRIEF DOCUMENT — DRAMA SERIES</div>
+    <div class="hero-tag"><span class="dot"></span> Production Brief · Confidential</div>
+    <h1 class="hero-title">
+      <span class="line">AI Drama Series</span>
+      <span class="l2">Production Brief</span>
+    </h1>
+    <p class="hero-sub">Chào Quý khách hàng! Để <b>MODOS</b> hiểu rõ nhu cầu và xây dựng phương án sản xuất kèm báo giá tối ưu nhất — xin vui lòng dành 3–5 phút hoàn thành Brief dưới đây. <b>Craft First — AI As The Workflow Layer.</b></p>
+    <div class="meta-row">
+      <div class="meta-chip">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        Proposal <b>Tailor-Made</b>
+      </div>
+      <div class="meta-chip">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="0" stroke-width="0"/><path d="M16 2v4M8 2v4M3 10h18" stroke-width="1.5"/></svg>
+        Callback within <b>24 HRS</b>
+      </div>
+      <div class="meta-chip">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        <b>N/C</b> — Miễn phí
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<div class="progress-wrap"><div class="wrap progress-in">
+  <div class="progress-label">Completion</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-pct" id="progressPct">0%</div>
+</div></div>
+
+<!-- FORM -->
+<section id="form-section"><div class="wrap">
+  <div class="form-section-head">
+    <div class="form-section-num">02 // RESPONDENT & PRODUCTION DETAILS</div>
+    <h2 class="form-section-title">Share Your Vision.</h2>
+    <p class="form-section-desc">Mỗi trường đều được thiết kế để MODOS hiểu rõ nhất định hướng sản xuất của bạn — từ đó đề xuất phương án creative & ngân sách tối ưu nhất.</p>
+  </div>
+  <form id="briefForm" class="form-card" novalidate>
+    <div class="form-card-inner">
+
+      <!-- Q0: EMAIL (custom field -> gộp vào Q2 khi submit) -->
+      <div class="q-step" data-required="true" data-key="email">
+        <div class="q-step-head">
+          <span class="q-num">Email</span>
+          <h3 class="q-label">Địa chỉ Email <span class="req">*</span></h3>
+          <span class="req-inline">Bắt buộc</span>
+        </div>
+        <p class="q-hint">Để MODOS gửi báo giá chi tiết & phương án sản xuất đến Quý khách.</p>
+        <div class="field-wrap">
+          <input type="email" class="email-input" data-field="email" autocomplete="email"
+                 placeholder="your.company@email.com">
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng nhập địa chỉ email hợp lệ
+        </div>
+      </div>
+
+      <!-- Q1: TÊN THƯƠNG HIỆU -->
+      <div class="q-step" data-required="true" data-key="q1">
+        <div class="q-step-head">
+          <span class="q-num">01</span>
+          <h3 class="q-label">Tên Thương hiệu / Doanh nghiệp / Tên của bạn <span class="req">*</span></h3>
+        </div>
+        <p class="q-hint">Tên để MODOS xưng hô và đưa vào báo giá mẫu.</p>
+        <div class="field-wrap">
+          <input type="text" class="text-input" data-field="q1"
+                 placeholder="Ví dụ: Công ty TNHH ABC / Nguyễn Văn A">
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng điền thông tin này
+        </div>
+      </div>
+
+      <!-- Q2: THÔNG TIN LIÊN HỆ -->
+      <div class="q-step" data-required="true" data-key="q2">
+        <div class="q-step-head">
+          <span class="q-num">02</span>
+          <h3 class="q-label">Thông tin liên hệ <span class="req">*</span></h3>
+        </div>
+        <p class="q-hint">Số điện thoại / Zalo để nhân viên tư vấn của MODOS liên hệ gửi báo giá chi tiết.</p>
+        <div class="field-wrap row-2">
+          <input type="tel" class="text-input" data-field="q2-phone" autocomplete="tel"
+                 placeholder="📞 Số điện thoại / Zalo">
+          <input type="text" class="text-input" data-field="q2-other"
+                 placeholder="💬 Liên hệ khác (tùy chọn)">
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng nhập số điện thoại liên hệ
+        </div>
+      </div>
+
+      <!-- Q3: HÌNH THỨC SẢN XUẤT -->
+      <div class="q-step" data-required="true" data-key="q3">
+        <div class="q-step-head">
+          <span class="q-num">03</span>
+          <h3 class="q-label">Hình thức sản xuất mong muốn <span class="req">*</span></h3>
+        </div>
+        <p class="q-hint">Lựa chọn công nghệ sản xuất phù hợp với định hướng của thương hiệu.</p>
+        <div class="field-wrap">
+          <div class="opts-grid">
+            <label class="opt">
+              <input type="radio" name="q3" data-field="q3" value="Quay phim truyền thống (Bối cảnh thật, diễn viên thật, máy quay chuyên dụng)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Quay phim truyền thống</div>
+                  <div class="opt-sub">Bối cảnh thật, diễn viên thật, máy quay chuyên dụng — chất lượng điện ảnh</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q3" data-field="q3" value="Sản xuất hoàn toàn bằng công nghệ AI (Tiết kiệm bối cảnh & diễn viên)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Sản xuất hoàn toàn bằng công nghệ AI</div>
+                  <div class="opt-sub">Tiết kiệm chi phí bối cảnh & diễn viên, tốc độ sản xuất nhanh</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q3" data-field="q3" value="Hình thức Hybrid (Kết hợp quay thật và lồng ghép nhân vật/kỹ xảo AI)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Hình thức Hybrid</div>
+                  <div class="opt-sub">Kết hợp quay thật và lồng ghép nhân vật / kỹ xảo AI — cân bằng giữa chất lượng & chi phí</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q3" data-field="q3" value="Nhờ Agency tư vấn giải pháp phù hợp nhất">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Nhờ Agency tư vấn</div>
+                  <div class="opt-sub">MODOS sẽ phân tích nhu cầu và đề xuất giải pháp phù hợp nhất cho bạn</div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng chọn 1 phương án
+        </div>
+      </div>
+
+      <!-- Q4: KÊNH PHÁT SÓNG -->
+      <div class="q-step" data-required="true" data-key="q4">
+        <div class="q-step-head">
+          <span class="q-num">04</span>
+          <h3 class="q-label">Kênh phát sóng & Định dạng khung hình <span class="req">*</span></h3>
+        </div>
+        <p class="q-hint">Chọn các kênh bạn dự kiến truyền thông chính cho series này <b>(có thể chọn nhiều)</b>.</p>
+        <div class="field-wrap">
+          <div class="opts-grid multiselect">
+            <label class="opt">
+              <input type="checkbox" name="q4" data-field="q4" value="Tiktok / Facebook Reels / Youtube Shorts (Khung dọc 9:16)">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body">
+                  <div class="opt-title">TikTok / Reels / Shorts</div>
+                  <div class="opt-sub">Khung dọc <b>9:16</b> — tối ưu cho nền tảng ngắn</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="checkbox" name="q4" data-field="q4" value="Youtube / Facebook Video dài (Khung ngang 16:9)">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body">
+                  <div class="opt-title">YouTube / FB Video dài</div>
+                  <div class="opt-sub">Khung ngang <b>16:9</b> — định dạng phim truyền thống</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="checkbox" name="q4" data-field="q4" value="Đa kênh (Sản xuất đồng thời cả bản dọc 9:16 và ngang 16:9)">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body">
+                  <div class="opt-title">Đa kênh</div>
+                  <div class="opt-sub">Sản xuất đồng thời cả bản dọc 9:16 & ngang 16:9</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt opt-other">
+              <input type="checkbox" name="q4" data-field="q4" data-other-trigger="true" value="__other_option__">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body">
+                  <div class="opt-title">Khác</div>
+                  <div class="opt-sub">Định dạng / kênh phát sóng riêng</div>
+                </div>
+              </div>
+            </label>
+          </div>
+          <div class="other-field" data-other-for="q4">
+            <input type="text" data-field="q4-other" placeholder="Vui lòng mô tả kênh / định dạng khác của bạn...">
+          </div>
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng chọn ít nhất 1 phương án
+        </div>
+      </div>
+
+      <!-- Q5: QUY MÔ SERIES -->
+      <div class="q-step" data-required="true" data-key="q5">
+        <div class="q-step-head">
+          <span class="q-num">05</span>
+          <h3 class="q-label">Quy mô Series <span class="req">*</span></h3>
+        </div>
+        <p class="q-hint">Số lượng tập dự kiến (Ví dụ: 5 tập, 10 tập, 15 tập...)</p>
+        <div class="field-wrap">
+          <input type="text" class="text-input" data-field="q5" placeholder="Ví dụ: 8 tập, hoặc 10–12 tập">
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng điền số lượng tập dự kiến
+        </div>
+      </div>
+
+      <!-- Q6: THỜI LƯỢNG MỖI TẬP -->
+      <div class="q-step" data-required="true" data-key="q6">
+        <div class="q-step-head">
+          <span class="q-num">06</span>
+          <h3 class="q-label">Thời lượng trung bình mỗi tập <span class="req">*</span></h3>
+        </div>
+        <div class="field-wrap">
+          <div class="opts-grid">
+            <label class="opt">
+              <input type="radio" name="q6" data-field="q6" value="Dưới 1 phút (Cực ngắn, cô đọng, thích hợp lên xu hướng nhanh)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Dưới 1 phút</div>
+                  <div class="opt-sub">Cực ngắn, cô đọng — thích hợp lên xu hướng nhanh</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q6" data-field="q6" value="1 - 3 phút (Thời lượng tiêu chuẩn cho các drama Tiktok hiện nay)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">1 – 3 phút</div>
+                  <div class="opt-sub">Thời lượng tiêu chuẩn cho các drama TikTok hiện nay</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q6" data-field="q6" value="3 - 5 phút (Drama sâu sắc, nhiều tình tiết, xây dựng tâm lý nhân vật kịch tính)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">3 – 5 phút</div>
+                  <div class="opt-sub">Drama sâu sắc, nhiều tình tiết, xây dựng tâm lý nhân vật</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q6" data-field="q6" value="Trên 5 phút (Dạng Web-drama dài tập truyền thống)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Trên 5 phút</div>
+                  <div class="opt-sub">Dạng Web-drama dài tập truyền thống</div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng chọn 1 phương án
+        </div>
+      </div>
+
+      <!-- Q7: THỂ LOẠI -->
+      <div class="q-step" data-required="true" data-key="q7">
+        <div class="q-step-head">
+          <span class="q-num">07</span>
+          <h3 class="q-label">Thể loại Drama chính <span class="req">*</span></h3>
+        </div>
+        <p class="q-hint">Định hướng nội dung cho series phim của bạn <b>(có thể chọn nhiều)</b>.</p>
+        <div class="field-wrap">
+          <div class="opts-grid multiselect">
+            <label class="opt">
+              <input type="checkbox" name="q7" data-field="q7" value="Drama Công sở / Thương trường / Tranh đấu địa vị">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body"><div class="opt-title">Công sở · Thương trường</div><div class="opt-sub">Tranh đấu địa vị, chính trường công sở</div></div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="checkbox" name="q7" data-field="q7" value="Drama Gia đình / Hôn nhân / Tình yêu / Ngoại tình">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body"><div class="opt-title">Gia đình · Hôn nhân · Tình yêu</div><div class="opt-sub">Ngoại tình, mâu thuẫn hôn nhân, tình cảm</div></div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="checkbox" name="q7" data-field="q7" value="Hài hước / Chữa lành / Bài học cuộc sống ấm áp">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body"><div class="opt-title">Hài · Chữa lành</div><div class="opt-sub">Bài học cuộc sống ấm áp, dễ chịu</div></div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="checkbox" name="q7" data-field="q7" value="Giật gân / Trinh thám / Hành động / Kịch tính">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body"><div class="opt-title">Giật gân · Trinh thám · Hành động</div><div class="opt-sub">Kịch tính cao, hồi hộp, đắm chìm</div></div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="checkbox" name="q7" data-field="q7" value="Cổ trang / Giả tưởng / Viễn tưởng">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body"><div class="opt-title">Cổ trang · Giả tưởng · Viễn tưởng</div><div class="opt-sub">Thời xưa, giả tưởng, khoa học viễn tưởng</div></div>
+              </div>
+            </label>
+            <label class="opt opt-other">
+              <input type="checkbox" name="q7" data-field="q7" data-other-trigger="true" value="__other_option__">
+              <div class="opt-card">
+                <div class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div class="opt-body"><div class="opt-title">Khác</div><div class="opt-sub">Thể loại tùy chỉnh</div></div>
+              </div>
+            </label>
+          </div>
+          <div class="other-field" data-other-for="q7">
+            <input type="text" data-field="q7-other" placeholder="Ví dụ: Kinh dị, Tâm lý học đường, BL, GL...">
+          </div>
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng chọn ít nhất 1 thể loại
+        </div>
+      </div>
+
+      <!-- Q8: TÌNH TRẠNG KỊCH BẢN -->
+      <div class="q-step" data-required="true" data-key="q8">
+        <div class="q-step-head">
+          <span class="q-num">08</span>
+          <h3 class="q-label">Tình trạng chuẩn bị kịch bản & Ý tưởng <span class="req">*</span></h3>
+        </div>
+        <div class="field-wrap">
+          <div class="opts-grid">
+            <label class="opt">
+              <input type="radio" name="q8" data-field="q8" value="Đã có kịch bản phân cảnh chi tiết (Agency chỉ cần tiến hành sản xuất)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Đã có kịch bản phân cảnh chi tiết</div>
+                  <div class="opt-sub">MODOS chỉ cần tiến hành sản xuất</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q8" data-field="q8" value="Đã có ý tưởng và sườn kịch bản sơ bộ (Cần Agency viết kịch bản chi tiết)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Đã có ý tưởng & sườn sơ bộ</div>
+                  <div class="opt-sub">Cần MODOS viết kịch bản chi tiết</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q8" data-field="q8" value="Chưa có kịch bản/ý tưởng (Nhờ Agency sáng tạo trọn gói từ Concept đến Kịch bản)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Chưa có kịch bản / ý tưởng</div>
+                  <div class="opt-sub">Nhờ MODOS sáng tạo trọn gói từ Concept → Kịch bản</div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng chọn 1 phương án
+        </div>
+      </div>
+
+      <!-- Q9: LỒNG TIẾNG (không required) -->
+      <div class="q-step" data-required="false" data-key="q9">
+        <div class="q-step-head">
+          <span class="q-num">09</span>
+          <h3 class="q-label">Phương án lồng tiếng / Âm thanh</h3>
+        </div>
+        <p class="q-hint">Bỏ qua nếu chọn hình thức <b>quay truyền thống hoàn toàn</b>. (Nếu chọn phim AI)</p>
+        <div class="field-wrap">
+          <div class="opts-grid">
+            <label class="opt">
+              <input type="radio" name="q9" data-field="q9" value="Sử dụng hoàn toàn giọng đọc AI chất lượng cao (Tiết kiệm chi phí nhất)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Giọng đọc AI chất lượng cao</div>
+                  <div class="opt-sub">Tiết kiệm chi phí nhất — tốc độ nhanh</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q9" data-field="q9" value="Thuê diễn viên lồng tiếng thật đọc thoại để truyền tải cảm xúc tốt nhất (Đề xuất cho phim drama)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Diễn viên lồng tiếng thật</div>
+                  <div class="opt-sub">Truyền tải cảm xúc tốt nhất — <b style="color:var(--gold)">Đề xuất cho phim drama</b></div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q9" data-field="q9" value="Chưa xác định - Cần tư vấn thêm">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Chưa xác định</div>
+                  <div class="opt-sub">Cần MODOS tư vấn thêm</div>
+                </div>
+              </div>
+            </label>
+            <label class="opt">
+              <input type="radio" name="q9" data-field="q9" value="Không áp dụng (Chọn quay truyền thống)">
+              <div class="opt-card">
+                <div class="opt-radio"></div>
+                <div class="opt-body">
+                  <div class="opt-title">Không áp dụng</div>
+                  <div class="opt-sub">Chọn quay truyền thống — ghi âm trực tiếp trên set</div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10: NGÂN SÁCH -->
+      <div class="q-step" data-required="true" data-key="q10">
+        <div class="q-step-head">
+          <span class="q-num">10</span>
+          <h3 class="q-label">Ngân sách dự kiến tối đa <span class="req">*</span></h3>
+        </div>
+        <p class="q-hint">Vui lòng điền số tiền hoặc khoảng ngân sách dự kiến của bạn <b>(VND)</b>.<br>
+        <span style="color:var(--tx-dim);font-style:italic">Ví dụ: 50 triệu, 100–150 triệu, ~200tr...</span></p>
+        <div class="field-wrap">
+          <input type="text" class="text-input" data-field="q10"
+                 placeholder="Ví dụ: 80 triệu VND, hoặc 100–120 triệu...">
+        </div>
+        <div class="error-msg">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Vui lòng điền ngân sách dự kiến
+        </div>
+      </div>
+
+      <!-- Q11: YÊU CẦU KHÁC -->
+      <div class="q-step" data-required="false" data-key="q11">
+        <div class="q-step-head">
+          <span class="q-num">11</span>
+          <h3 class="q-label">Yêu cầu khác & Tài liệu tham khảo</h3>
+        </div>
+        <p class="q-hint">Link ý tưởng, link phim mẫu bạn thích, yêu cầu đặc biệt, hoặc bất kỳ ghi chú nào cho MODOS...</p>
+        <div class="field-wrap">
+          <textarea class="textarea-input" data-field="q11" rows="4"
+                    placeholder="Ví dụ: https://youtube.com/... (link phim mẫu thích), yêu cầu lồng tiếng giọng nữ miền Nam, cần sản xuất trước Tết..."></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SUBMIT FOOTER -->
+    <div class="form-footer">
+      <div class="btn-row">
+        <div class="req-note"><span class="dot"></span> Fields marked <b style="color:var(--error)">◆</b> are required</div>
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          <span>Submit Brief</span>
+          <svg class="btn-ico" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  © 2025 <b>MODOS</b> Studio — All responses treated as confidential production briefs.
+</div></footer>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-num">03 // ACKNOWLEDGEMENT</div>
+    <div class="success-badge">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2 class="success-title">Brief <span class="accent">Received.</span></h2>
+    <p class="success-text">Cảm ơn Quý khách đã dành thời gian hoàn thành Brief. <b>MODOS</b> sẽ xem xét chi tiết và liên hệ gửi báo giá & phương án sản xuất trong vòng <b>24 giờ làm việc</b>.</p>
+    <div class="success-meta">
+      <div>📩 Chúng tôi sẽ gửi bản xác nhận đến <b id="successEmail">email của bạn</b></div>
+      <div>📞 Hoặc EP của chúng tôi sẽ gọi điện / Zalo đến <b id="successPhone">số bạn cung cấp</b></div>
+    </div>
+    <button type="button" class="btn-close" id="btnClose" onclick="closeSuccess()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      Close
+    </button>
+  </div>
+</div>
+
+<script>
+document.body.classList.add('js');
+
+const GF_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScidkz7wroD67qCxPp71J9KaeqScqyWFJeEvZRneE2sVIYOAw/formResponse';
+const ENTRY_MAP = {
+  q1: 'entry.2060983782',
+  q2: 'entry.1237024679',
+  q3: 'entry.651079087',
+  q4: 'entry.369662014',
+  q5: 'entry.921875636',
+  q6: 'entry.577870385',
+  q7: 'entry.465718890',
+  q8: 'entry.639398982',
+  q9: 'entry.1258603735',
+  q10: 'entry.2015549745',
+  q11: 'entry.1721562877'
+};
+const REQUIRED_KEYS = ['email','q1','q2','q3','q4','q5','q6','q7','q8','q10'];
+const TOTAL_STEPS = REQUIRED_KEYS.length;
+const form = document.getElementById('briefForm');
+const progressFill = document.getElementById('progressFill');
+const progressPct = document.getElementById('progressPct');
+const btnSubmit = document.getElementById('btnSubmit');
+
+function el(q){return document.querySelector(q)}
+function all(q){return Array.from(document.querySelectorAll(q))}
+
+// ===== Reveal on scroll =====
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+all('.q-step').forEach(s => io.observe(s));
+
+// ===== Other field toggle =====
+all('[data-other-trigger]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    const key = cb.closest('.q-step').dataset.key;
+    const otherField = el(`[data-other-for="${key}"]`);
+    if(!otherField) return;
+    const anyChecked = all(`[data-key="${key}"] [data-other-trigger]`).some(x => x.checked);
+    otherField.classList.toggle('show', anyChecked);
+    if(!anyChecked) { otherField.querySelector('input').value = ''; }
+  });
+});
+
+// ===== Validation =====
+function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+function isPhone(v){ return /^\s*(?:\+?84|0)?\d{8,11}\s*$/.test(v.replace(/\s|-|\.|\(|\)/g,'')); }
+function validateField(key){
+  const step = el(`.q-step[data-key="${key}"]`);
+  if(!step || step.dataset.required !== 'true') return true;
+  let ok = false, errText = '';
+  switch(key){
+    case 'email': {
+      const v = el('[data-field="email"]').value;
+      ok = isEmail(v);
+      errText = 'Vui lòng nhập địa chỉ email hợp lệ';
+      break;
+    }
+    case 'q1': case 'q5': case 'q10': {
+      const v = el(`.q-step[data-key="${key}"] [data-field="${key}"]`).value.trim();
+      ok = v.length >= 2;
+      errText = 'Vui lòng điền thông tin này';
+      break;
+    }
+    case 'q2': {
+      const v1 = el('[data-field="q2-phone"]').value.trim();
+      const v2 = el('[data-field="q2-other"]').value.trim();
+      ok = v1.length >= 6 || v2.length >= 6;
+      if(v1 && !isPhone(v1)) { ok = false; errText = 'Số điện thoại không hợp lệ'; }
+      else errText = 'Vui lòng nhập số điện thoại liên hệ';
+      break;
+    }
+    case 'q3': case 'q6': case 'q8': {
+      ok = all(`input[name="${key}"]`).some(x => x.checked);
+      errText = 'Vui lòng chọn 1 phương án';
+      break;
+    }
+    case 'q4': case 'q7': {
+      ok = all(`input[name="${key}"]`).some(x => x.checked);
+      errText = 'Vui lòng chọn ít nhất 1 phương án';
+      break;
+    }
+  }
+  step.classList.toggle('has-error', !ok);
+  const err = step.querySelector('.error-msg');
+  if(err) {
+    err.classList.toggle('show', !ok);
+    if(errText && err.querySelector('span') === null && err.childNodes.length > 1) { /* keep existing SVG */ }
+  }
+  return ok;
+}
+
+// Live validation on change/blur
+all('.q-step').forEach(step => {
+  const key = step.dataset.key;
+  step.querySelectorAll('input, textarea, select').forEach(f => {
+    f.addEventListener('blur', () => validateField(key));
+    f.addEventListener('change', () => { validateField(key); updateProgress(); });
+    f.addEventListener('input', () => { if(step.classList.contains('has-error')) validateField(key); updateProgress(); });
+  });
+});
+
+// ===== Progress =====
+function updateProgress(){
+  let filled = 0;
+  REQUIRED_KEYS.forEach(key => {
+    const step = el(`.q-step[data-key="${key}"]`);
+    if(!step) return;
+    let done = false;
+    switch(key){
+      case 'email': done = isEmail(el('[data-field="email"]').value); break;
+      case 'q1': case 'q5': case 'q10': done = el(`.q-step[data-key="${key}"] [data-field="${key}"]`).value.trim().length >= 2; break;
+      case 'q2': {
+        const v1 = el('[data-field="q2-phone"]').value.trim();
+        const v2 = el('[data-field="q2-other"]').value.trim();
+        done = (v1.length >= 6 || v2.length >= 6) && (v1 ? isPhone(v1) : true);
+        break;
+      }
+      case 'q3': case 'q6': case 'q8': done = all(`input[name="${key}"]`).some(x => x.checked); break;
+      case 'q4': case 'q7': done = all(`input[name="${key}"]`).some(x => x.checked); break;
+    }
+    if(done) filled++;
+  });
+  const pct = Math.round((filled / TOTAL_STEPS) * 100);
+  progressFill.style.width = pct + '%';
+  progressPct.textContent = pct + '%';
+}
+updateProgress();
+
+// ===== Build form data (Google Form format) =====
+function buildGFormPayload(){
+  const fd = new FormData();
+  const get = (key) => el(`.q-step[data-key="${key}"] [data-field="${key}"]`)?.value?.trim() || '';
+
+  // Q1 - Tên thương hiệu
+  fd.append(ENTRY_MAP.q1, get('q1'));
+
+  // Q2 - Liên hệ (gộp email + phone + other vào cùng entry cho đủ thông tin)
+  const email = el('[data-field="email"]').value.trim();
+  const phone = el('[data-field="q2-phone"]').value.trim();
+  const q2other = el('[data-field="q2-other"]').value.trim();
+  let q2combined = '';
+  if(email) q2combined += `📧 Email: ${email}\n`;
+  if(phone) q2combined += `📞 Điện thoại / Zalo: ${phone}\n`;
+  if(q2other) q2combined += `💬 Liên hệ khác: ${q2other}`;
+  fd.append(ENTRY_MAP.q2, q2combined.trim());
+
+  // Q3 - Radio
+  const q3val = all(`input[name="q3"]`).find(x => x.checked)?.value;
+  if(q3val) fd.append(ENTRY_MAP.q3, q3val);
+
+  // Q4 - Checkbox (multi)
+  all(`input[name="q4"]:checked`).forEach(cb => {
+    fd.append(ENTRY_MAP.q4, cb.value);
+  });
+  const q4otherTrigger = all(`input[name="q4"]`).find(cb => cb.dataset.otherTrigger && cb.checked);
+  if(q4otherTrigger){
+    const q4otherVal = el(`[data-other-for="q4"] input`).value.trim();
+    if(q4otherVal) fd.append(ENTRY_MAP.q4 + '.other_option_response', q4otherVal);
+  }
+
+  // Q5 - Text
+  fd.append(ENTRY_MAP.q5, get('q5'));
+
+  // Q6 - Radio
+  const q6val = all(`input[name="q6"]`).find(x => x.checked)?.value;
+  if(q6val) fd.append(ENTRY_MAP.q6, q6val);
+
+  // Q7 - Checkbox (multi)
+  all(`input[name="q7"]:checked`).forEach(cb => {
+    fd.append(ENTRY_MAP.q7, cb.value);
+  });
+  const q7otherTrigger = all(`input[name="q7"]`).find(cb => cb.dataset.otherTrigger && cb.checked);
+  if(q7otherTrigger){
+    const q7otherVal = el(`[data-other-for="q7"] input`).value.trim();
+    if(q7otherVal) fd.append(ENTRY_MAP.q7 + '.other_option_response', q7otherVal);
+  }
+
+  // Q8 - Radio
+  const q8val = all(`input[name="q8"]`).find(x => x.checked)?.value;
+  if(q8val) fd.append(ENTRY_MAP.q8, q8val);
+
+  // Q9 - Radio (optional)
+  const q9val = all(`input[name="q9"]`).find(x => x.checked)?.value;
+  if(q9val) fd.append(ENTRY_MAP.q9, q9val);
+
+  // Q10 - Text
+  fd.append(ENTRY_MAP.q10, get('q10'));
+
+  // Q11 - Textarea
+  fd.append(ENTRY_MAP.q11, get('q11'));
+
+  return fd;
+}
+
+// ===== Submit =====
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  // Validate all
+  let firstError = null;
+  REQUIRED_KEYS.forEach(key => {
+    const ok = validateField(key);
+    if(!ok && !firstError) firstError = key;
+  });
+  if(firstError){
+    const step = el(`.q-step[data-key="${firstError}"]`);
+    step.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  // UI loading
+  btnSubmit.disabled = true;
+  btnSubmit.classList.add('loading');
+  const originalHTML = btnSubmit.innerHTML;
+  btnSubmit.innerHTML = `<svg class="btn-ico" viewBox="0 0 24 24" style="animation:spin .9s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>Đang gửi...</span>`;
+
+  const payload = buildGFormPayload();
+  const lastEmail = el('[data-field="email"]').value.trim();
+  const lastPhone = el('[data-field="q2-phone"]').value.trim() || el('[data-field="q2-other"]').value.trim();
+
+  try {
+    await fetch(GF_ACTION, { method: 'POST', mode: 'no-cors', body: payload });
+    // Success (no-cors always resolves — Google doesn't send readable response but form data is received)
+    showSuccess(lastEmail, lastPhone);
+  } catch(err) {
+    console.error('Submit failed', err);
+    // Fallback: try native form submit in hidden iframe
+    tryNativeFallback(payload, lastEmail, lastPhone);
+  } finally {
+    btnSubmit.disabled = false;
+    btnSubmit.classList.remove('loading');
+    btnSubmit.innerHTML = originalHTML;
+  }
+});
+
+function tryNativeFallback(fd, email, phone){
+  // Hidden form -> iframe submit as fallback
+  const realForm = document.createElement('form');
+  realForm.method = 'POST';
+  realForm.action = GF_ACTION;
+  realForm.target = 'gf_target';
+  const iframe = document.createElement('iframe');
+  iframe.name = 'gf_target';
+  iframe.style.display = 'none';
+  document.body.appendChild(iframe);
+  fd.forEach((v,k) => {
+    const inp = document.createElement('input');
+    inp.name = k; inp.value = v; inp.type = 'hidden';
+    realForm.appendChild(inp);
+  });
+  document.body.appendChild(realForm);
+  setTimeout(() => { realForm.submit(); }, 50);
+  setTimeout(() => {
+    showSuccess(email, phone);
+    setTimeout(() => { try{ document.body.removeChild(iframe); document.body.removeChild(realForm); }catch(e){} }, 2000);
+  }, 1500);
+}
+
+// ===== Success modal =====
+function showSuccess(email, phone){
+  el('#successEmail').textContent = email || 'đã cung cấp';
+  el('#successPhone').textContent = phone || 'đã cung cấp';
+  const overlay = el('#successOverlay');
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function closeSuccess(){
+  el('#successOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+window.closeSuccess = closeSuccess;
+
+// ESC to close
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') closeSuccess();
+});
+el('#successOverlay').addEventListener('click', (e) => {
+  if(e.target.id === 'successOverlay') closeSuccess();
+});
+</script>
+</body>
+</html>
